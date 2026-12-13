@@ -34,16 +34,17 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 export const metadata = constructMetadata({
-  title: "Industry Software & ERP Solutions | IraSoft Technologies",
+  title: "Industry-Specific Software Solutions | IraSoft Technologies",
   description:
-    "Custom software, Odoo ERP & AI automation for hospitality, manufacturing, retail distribution, education, professional services & startups. Get a custom scope.",
+    "Industry-specific software solutions, in-house Odoo ERP, resort suite PMS & AI automation for hospitality, manufacturing, retail, education & startups.",
   path: "/industries",
   keywords: [
+    "Industry-Specific Software Solutions",
+    "Customized Software India",
     "Hospitality & Resort Software India",
     "Manufacturing Odoo ERP India",
+    "ERP Integrated Warranty Solution India",
     "Retail & Wholesale Distribution ERP",
-    "Education Student Portal Software",
-    "Startup MVP & SaaS Development",
   ],
 });
 
@@ -73,11 +74,11 @@ export default function IndustriesPage() {
         <Container className="text-center">
           <Badge variant="teal">Sector-Specific Expertise</Badge>
           <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-brand-navy max-w-3xl mx-auto">
-            Technology Solutions Across Industries
+            Industry-Specific Software Solutions
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Different sectors face distinct operational hurdles. Discover how our
-            custom software, ERP modules, and automation streamline workflows in your industry.
+            customized software, in-house ERP modules, and automation streamline workflows in your industry.
           </p>
         </Container>
       </section>

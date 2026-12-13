@@ -66,11 +66,11 @@ export function FeaturedSolution() {
               </Badge>
 
               <h2 className="text-3xl sm:text-4xl xl:text-5xl font-bold tracking-tight text-white leading-tight">
-                Complete Hotel & Resort Management Solutions
+                Complete Hotel &amp; Resort Suite PMS Software
               </h2>
 
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-                Engineered and actively deployed for luxury properties (such as <strong>Mouli Hotels & Resorts</strong> and <strong>RB Resorts</strong>). Manage reservations, front desk operations, room turnover, inventory, employees, billing, and business reporting through connected technology.
+                All-in-one resort software and Resort Suite PMS actively deployed for luxury properties (such as <strong>Mouli Hotels &amp; Resorts</strong> and <strong>RB Resorts</strong>). Manage reservations, front desk operations, room turnover, inventory, employees, billing, and business reporting through connected technology.
               </p>
             </div>
 

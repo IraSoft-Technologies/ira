@@ -41,28 +41,29 @@ export async function generateMetadata({ params }: SolutionPageProps) {
     { title: string; description: string; keywords: string[]; ogImage?: string }
   > = {
     "hotel-management-system": {
-      title: "Hotel & Resort PMS Platform | IraSoft Technologies",
+      title: "Resort Suite Software & Hotel PMS Platform | IraSoft Technologies",
       description:
-        "Complete hotel & resort PMS software suite with live room availability matrix, express front-desk check-in, housekeeping mobile boards & daily flash reports.",
+        "Complete Resort Suite software & Hotel PMS platform with live room availability matrix, express front-desk check-in, housekeeping boards & daily flash reports.",
       ogImage: "/images/projects/hotel-calendar-matrix.jpg",
       keywords: [
+        "Resort Software",
+        "Resort Suite Software",
+        "Resort Suite PMS",
         "Hotel Management System",
-        "Resort Management Software India",
-        "Hospitality PMS Software",
-        "Mouli Hotels Management Suite",
-        "Front Desk & Housekeeping PMS",
+        "Hospitality PMS Software India",
       ],
     },
     "enterprise-erp": {
-      title: "Enterprise Odoo ERP & Payroll Suite | IraSoft Technologies",
+      title: "In-House Odoo ERP & Warranty Suite | IraSoft Technologies",
       description:
-        "Unify master data, multi-warehouse inventory, GST billing, procurement & automated employee payroll under a scalable Enterprise Odoo ERP platform.",
+        "Unify master data, multi-warehouse inventory, ERP-integrated warranty claims, GST billing & automated payroll under a tailored in-house ERP platform.",
       ogImage: "/images/projects/odoo-erp-app-suite.jpg",
       keywords: [
-        "Enterprise ERP System",
+        "Inhouse ERP",
+        "In-House ERP Systems",
+        "ERP Integrated Warranty Solution India",
+        "IT Services ERP India",
         "Odoo ERP Solutions India",
-        "Automated Employee Payroll Software",
-        "Multi-Warehouse Management ERP",
       ],
     },
     "ai-workflow-automation": {

@@ -31,8 +31,8 @@ export function IndustriesOverview() {
       <Container>
         <SectionHeading
           badge="Who We Support"
-          title="Technology Solutions Across Industries"
-          subtitle="Discover how customized software, ERP, and automation address the real day-to-day challenges of diverse industry sectors."
+          title="Industry-Specific Software Solutions"
+          subtitle="Discover how customized software, in-house ERP, and automation solve day-to-day operational bottlenecks across specialized sectors."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

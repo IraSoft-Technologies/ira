@@ -63,6 +63,7 @@ export const INDUSTRIES: IndustryItem[] = [
       "Automated multi-level Bill of Materials (BOM) and work center scheduling in Odoo ERP.",
       "Barcode-driven raw material tracking from purchase receipt to assembly.",
       "Automated replenishment triggers based on dynamic minimum stock thresholds.",
+      "ERP-integrated warranty, serial/lot traceability, and after-sales RMA tracking across India.",
       "Real-time cost variance reporting comparing budgeted vs actual material usage."
     ],
     exampleUseCases: [

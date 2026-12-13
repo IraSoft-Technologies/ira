@@ -19,22 +19,28 @@ interface PageSeoProps {
 const BRAND_KEYWORDS = [
   "IraSoft Technologies",
   "IraSoft Tech",
+  "Ira Soft Technologies",
   "IraSoft",
   "irasofttech.in",
 ];
 
 const CORE_SERVICE_KEYWORDS = [
   "Odoo ERP Development Company India",
-  "Odoo ERP Customization",
+  "Inhouse ERP",
+  "In-House ERP Systems",
+  "ERP Integrated Warranty Solution India",
+  "IT Services ERP India",
   "Hotel Management Software India",
-  "Hotel PMS Software Solutions",
-  "Resort Management System",
-  "Custom Software Development Company",
+  "Resort Software",
+  "Resort Suite Software",
+  "Resort Suite PMS",
+  "Customized Software",
+  "Customized Softwares",
+  "Industry-Specific Software Solutions",
+  "Infrastructure Software Solutions",
   "AI Automation Services",
-  "Website Development Company India",
   "Next.js Development Company",
   "Digital Marketing & Meta Ads Services",
-  "IT Support & Technology Consulting",
 ];
 
 /**

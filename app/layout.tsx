@@ -11,25 +11,27 @@ import { getOrganizationSchema, getWebsiteSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   ...constructMetadata({
-    title: "IraSoft Technologies | Odoo ERP, Hotel PMS & Custom Software",
+    title: "IraSoft Technologies | Odoo ERP, Resort PMS & Custom Software",
     description:
-      "IraSoft Technologies builds Odoo ERP systems, hotel & resort PMS software, custom applications, AI automation & fast websites. Request a project consultation.",
+      "IraSoft Technologies builds customized software, in-house Odoo ERP & warranty systems, resort suite PMS, infrastructure software & AI automation. Book a consultation.",
     path: "/",
     ogImage: "/images/hero/1.jpg",
-    ogAlt: "IraSoft Technologies — Odoo ERP, Hotel PMS, Custom Software & AI Automation",
+    ogAlt: "IraSoft Technologies — Customized Software, In-House Odoo ERP & Resort Suite PMS",
     keywords: [
       "IraSoft Technologies",
       "IraSoft Tech",
-      "Ira Soft Technologies",
       "IraSoft",
       "irasofttech.in",
-      "Odoo ERP Development Company India",
-      "Hotel Management Software India",
-      "Hotel PMS Software Solutions",
-      "Resort Management Software",
-      "Custom Software Development Company",
-      "AI Automation Services India",
-      "Next.js Website Development Company",
+      "Customized Software",
+      "Customized Softwares",
+      "Inhouse ERP",
+      "Resort Software",
+      "Resort Suite Software",
+      "Resort Suite PMS",
+      "ERP Integrated Warranty Solution India",
+      "Infrastructure Software Solutions",
+      "Industry-Specific Software Solutions",
+      "IT Services ERP India",
     ],
   }),
   verification: {

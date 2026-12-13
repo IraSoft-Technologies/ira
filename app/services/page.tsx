@@ -33,18 +33,19 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 export const metadata = constructMetadata({
-  title: "Software, Odoo ERP & AI Services | IraSoft Technologies",
+  title: "IT Services, Odoo ERP & Software India | IraSoft Technologies",
   description:
-    "Explore IraSoft Technologies services: Odoo ERP customization, hotel & resort PMS software, custom web applications, AI automation, digital marketing & IT support.",
+    "Full-stack IT services & ERP solutions in India: in-house Odoo ERP & warranty integration, resort suite PMS, customized software, infrastructure & AI automation.",
   path: "/services",
   keywords: [
+    "IT Services ERP India",
     "Odoo ERP Development Services",
-    "Hotel Management Software India",
-    "Custom Software Development",
-    "AI Automation Services",
-    "Corporate Website Development",
-    "Digital Marketing & Meta Ads",
-    "IT Support & Consulting",
+    "Inhouse ERP India",
+    "ERP Integrated Warranty Solution India",
+    "Resort Suite PMS Software",
+    "Customized Software India",
+    "Infrastructure Software Solutions",
+    "Industry-Specific Software Solutions",
   ],
 });
 

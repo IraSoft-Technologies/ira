@@ -336,41 +336,43 @@ export async function generateMetadata({ params }: ServicePageProps) {
     { title: string; description: string; keywords: string[]; ogImage?: string }
   > = {
     "odoo-erp": {
-      title: "Odoo ERP Development & Customization | IraSoft Technologies",
+      title: "Odoo & In-House ERP Services India | IraSoft Technologies",
       description:
-        "End-to-end Odoo ERP implementation, custom Python modules, GST accounting, multi-warehouse inventory & payroll automation. Schedule an Odoo consultation.",
+        "IT services & in-house ERP solutions in India: Odoo customization, ERP-integrated warranty & serial tracking, GST billing, inventory & payroll automation.",
       ogImage: "/images/projects/odoo-erp-app-suite.jpg",
       keywords: [
+        "IT Services ERP India",
+        "Inhouse ERP",
+        "In-House ERP India",
+        "ERP Integrated Warranty Solution India",
         "Odoo ERP Development Company India",
         "Odoo ERP Customization",
-        "Odoo Implementation Partner",
-        "Custom Odoo Module Development",
-        "Odoo Inventory & Payroll Automation",
       ],
     },
     "hotel-management": {
-      title: "Hotel PMS & Resort Management Software | IraSoft Technologies",
+      title: "Resort Suite PMS & Hotel Software | IraSoft Technologies",
       description:
-        "All-in-one Hotel & Resort PMS software: live room availability matrix, express check-in, mobile housekeeping, Form C compliance & daily flash reports.",
+        "All-in-one resort software & Resort Suite PMS: live room availability matrix, express check-in, mobile housekeeping, Form C compliance & daily flash reports.",
       ogImage: "/images/projects/hotel-calendar-matrix.jpg",
       keywords: [
+        "Resort Software",
+        "Resort Suite Software",
+        "Resort Suite PMS",
         "Hotel PMS Software Solutions",
         "Hotel Management Software India",
-        "Resort Management System",
-        "Hospitality Property Management System",
-        "Front Desk & Housekeeping Software",
       ],
     },
     "custom-software": {
-      title: "Custom Software & Portal Development | IraSoft Technologies",
+      title: "Customized Software Development India | IraSoft Technologies",
       description:
-        "Tailor-made business applications, client portals, workflow engines & REST APIs engineered around your exact business rules. Request a technical scope.",
+        "Customized software & industry-specific software solutions: bespoke portals, workflow engines & REST APIs engineered for your business. Request a scope.",
       ogImage: "/images/services/cs1.jpg",
       keywords: [
+        "Customized Software",
+        "Customized Softwares",
+        "Customized Software Development India",
+        "Industry-Specific Software Solutions",
         "Custom Software Development Company",
-        "Bespoke Software Development India",
-        "Enterprise Web Portal Development",
-        "Workflow Automation Software",
       ],
     },
     "ai-automation": {
@@ -410,15 +412,16 @@ export async function generateMetadata({ params }: ServicePageProps) {
       ],
     },
     "it-support": {
-      title: "IT Support & Technology Consulting | IraSoft Technologies",
+      title: "Infrastructure Software & IT Support | IraSoft Technologies",
       description:
-        "Proactive cloud deployment, server maintenance, application troubleshooting & technical consulting to keep your websites, ERPs & systems reliable.",
+        "Infrastructure software solutions, IT services in India, cloud deployment, server maintenance & proactive troubleshooting to keep business systems reliable.",
       ogImage: "/images/services/its1.png",
       keywords: [
+        "Infrastructure Software Solutions",
         "IT Support & Technology Consulting",
+        "IT Services ERP India",
         "Cloud Deployment Support India",
         "Odoo & Web Application Maintenance",
-        "Server Security & Performance Audits",
       ],
     },
   };

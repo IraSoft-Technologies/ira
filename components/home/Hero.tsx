@@ -32,10 +32,10 @@ export function Hero() {
 
             {/* Supporting Content */}
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              IraSoft Technologies helps businesses simplify operations, improve
-              productivity, and accelerate growth through custom software
-              development, Odoo ERP solutions, hotel management systems, AI-powered
-              automation, and digital experiences.
+              IraSoft Technologies delivers industry-specific software solutions
+              across India—including customized software development, in-house
+              Odoo ERP &amp; warranty systems, resort suite PMS software,
+              infrastructure software solutions, and AI-powered automation.
             </p>
 
             {/* Primary & Secondary CTAs */}

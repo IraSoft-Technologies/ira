@@ -26,11 +26,11 @@ export const SOLUTIONS: SolutionItem[] = [
     slug: "hotel-management-system",
     title: "Complete Hotel & Resort Management System (PMS)",
     badge: "Flagship Hospitality Solution",
-    heroHeadline: "Complete Hotel PMS & Resort Management Solutions",
+    heroHeadline: "Complete Hotel & Resort Suite PMS Solutions",
     heroSubheadline:
-      "Modern Property Management System (PMS) engineered for hotels, resorts, and boutique lodges: real-time room availability calendar, frictionless front desk check-ins, mobile housekeeping boards, inventory, and automated revenue audits.",
+      "Modern Resort Suite software and Property Management System (PMS) engineered for hotels, resorts, and boutique lodges: real-time room availability calendar, frictionless front desk check-ins, mobile housekeeping boards, inventory, and automated revenue audits.",
     shortDescription:
-      "Complete Hotel PMS software solutions engineered for hotels, resorts, lodges, and serviced accommodations seeking streamlined daily operations and complete financial clarity.",
+      "Complete Hotel & Resort Suite PMS software engineered for hotels, resorts, lodges, and serviced accommodations seeking streamlined daily operations and complete financial clarity.",
     overview:
       "Running a hospitality property means managing numerous moving parts at once: incoming reservations, front desk check-ins, guest inquiries, room readiness, supply consumption, restaurant orders, and nightly audits. IraSoft's Hotel & Resort Management solution brings these disparate tasks into one intuitive web-based interface accessible across reception computers, manager laptops, and staff tablets.",
     keyFeatures: [
@@ -117,11 +117,11 @@ export const SOLUTIONS: SolutionItem[] = [
     slug: "enterprise-erp",
     title: "Connected Enterprise ERP Solution",
     badge: "Operations & Finance",
-    heroHeadline: "Unify Your Core Operations with Tailored ERP Systems",
+    heroHeadline: "Unify Core Operations with Tailored In-House ERP Systems",
     heroSubheadline:
-      "Connect sales, procurement, inventory, manufacturing, human resources, and accounting into a single real-time operational engine.",
+      "Connect sales, procurement, inventory, warranty tracking, manufacturing, human resources, and accounting into a single real-time in-house ERP engine.",
     shortDescription:
-      "End-to-end ERP implementations and custom module engineering designed to eliminate disconnected spreadsheets and align your entire organization.",
+      "End-to-end in-house ERP implementations, ERP-integrated warranty workflows, and custom module engineering designed to align your entire organization.",
     overview:
       "As businesses scale, departmental silos naturally form: sales teams use CRM spreadsheets, warehouse staff track inventory on paper, and the accounts team struggles to reconcile invoices at the end of the month. IraSoft's Enterprise ERP solution brings every core workflow under one synchronized platform.",
     keyFeatures: [
@@ -160,6 +160,7 @@ export const SOLUTIONS: SolutionItem[] = [
       "Sales & CRM Pipeline",
       "Purchase & Vendor Management",
       "Inventory & Warehouse Operations",
+      "Warranty Claims & After-Sales Tracking",
       "Financial Accounting & Invoicing",
       "Employee Directory & Leave Tracking",
       "Custom Workflow Automation"

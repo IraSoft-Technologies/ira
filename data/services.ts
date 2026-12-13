@@ -39,10 +39,10 @@ export const SERVICES: ServiceItem[] = [
     heroSubheadline:
       "Unify your operations, automate routine processes, and gain total business clarity with customized Odoo ERP implementation and module engineering.",
     shortDescription:
-      "Custom Odoo implementation, tailored module development, workflow automation, and seamless integration for accounting, inventory, CRM, HR, and sales.",
+      "IT services & ERP solutions in India: custom Odoo implementation, in-house ERP engineering, warranty & inventory modules, accounting, CRM, HR, and sales.",
     iconName: "Boxes",
     overview:
-      "Odoo ERP is one of the world's most versatile open-source business management suites. However, off-the-shelf ERP configurations rarely match how your business actually runs. At IraSoft Technologies, we configure, customize, and extend Odoo so that every department—from warehouse and sales to accounting and HR—collaborates smoothly without disjointed spreadsheets or double data entry.",
+      "Odoo ERP is one of the world's most versatile open-source business management suites. However, off-the-shelf ERP configurations rarely match how your business actually runs. At IraSoft Technologies, we configure, customize, and deploy in-house ERP (inhouse ERP) systems powered by Odoo so every department—from warehouse, warranty claims, and sales to GST accounting and HR—collaborates without disjointed spreadsheets.",
     businessProblemsSolved: [
       "Eliminates disconnected software tools and fragmented spreadsheets across departments.",
       "Reduces manual data entry errors and streamlines approval workflows.",
@@ -82,6 +82,10 @@ export const SERVICES: ServiceItem[] = [
       {
         title: "API & Third-Party Integrations",
         description: "RESTful API connections to external payment gateways, courier shipping providers, CRM tools, and legacy corporate databases."
+      },
+      {
+        title: "Warranty, Serial Tracking & After-Sales ERP",
+        description: "ERP-integrated warranty management across India covering serial and lot tracking, RMA claim validation, service tickets, and AMC renewals."
       },
       {
         title: "ERP Migration, Support & Upgrades",
@@ -142,6 +146,10 @@ export const SERVICES: ServiceItem[] = [
         answer: "Yes, we work with both Odoo Community (open-source) and Odoo Enterprise editions, advising you on the most cost-effective approach for your business."
       },
       {
+        question: "Can IraSoft deploy an in-house ERP with warranty and serial tracking in India?",
+        answer: "Yes. We build and host customized in-house ERP (inhouse ERP) platforms powered by Odoo, including ERP-integrated warranty claim management, serial/lot traceability, GST billing, and multi-warehouse controls for Indian businesses."
+      },
+      {
         question: "How long does a typical Odoo implementation take?",
         answer: "A standard setup can take 3 to 6 weeks, while extensive enterprise customizations with legacy data migrations typically span 8 to 14 weeks depending on scope."
       }
@@ -154,14 +162,14 @@ export const SERVICES: ServiceItem[] = [
     title: "Hotel & Resort Management Software (PMS)",
     shortTitle: "Hotel PMS Solutions",
     badge: "Hospitality Technology",
-    heroHeadline: "Hotel PMS & Resort Management Software Solutions",
+    heroHeadline: "Hotel & Resort Suite PMS Software Solutions",
     heroSubheadline:
-      "Modern Property Management System (PMS) engineered to streamline reservations, room calendar matrix, front desk check-in, mobile housekeeping, inventory, and revenue flash reports.",
+      "Modern resort software and Property Management System (PMS) engineered to streamline reservations, room calendar matrix, front desk check-in, mobile housekeeping, inventory, and revenue flash reports.",
     shortDescription:
-      "Enterprise-grade Hotel PMS software solutions covering room availability calendar, front desk check-in, mobile housekeeping boards, guest folios, and daily revenue dashboards.",
+      "Enterprise-grade Hotel & Resort Suite PMS software covering room availability calendar, front desk check-in, mobile housekeeping boards, guest folios, and daily revenue dashboards.",
     iconName: "Hotel",
     overview:
-      "Managing a hotel, resort, or boutique accommodation requires juggling reservations, front desk workflows, room turnover, dining orders, stock consumption, and revenue auditing. IraSoft Technologies designs configurable hotel management solutions that replace chaotic register books and disconnected spreadsheets with an organized, role-based system.",
+      "Managing a hotel, resort, or boutique accommodation requires juggling reservations, front desk workflows, room turnover, dining orders, stock consumption, and revenue auditing. IraSoft Technologies builds configurable resort suite software and hotel PMS platforms that replace chaotic register books and disconnected spreadsheets with an organized, role-based system.",
     businessProblemsSolved: [
       "Eliminates double bookings and confusion over real-time room availability.",
       "Speeds up front desk check-in and check-out to delight incoming guests.",
@@ -268,14 +276,14 @@ export const SERVICES: ServiceItem[] = [
     title: "Custom Software Development",
     shortTitle: "Custom Software",
     badge: "Tailored Engineering",
-    heroHeadline: "Custom Software Built Around the Way Your Business Works",
+    heroHeadline: "Customized Software Built Around the Way Your Business Works",
     heroSubheadline:
-      "When commercial off-the-shelf software falls short, we engineer tailored business applications, web portals, and automation engines built precisely for your unique workflows.",
+      "When commercial off-the-shelf software falls short, we engineer customized software solutions, web portals, and automation engines built precisely for your unique workflows.",
     shortDescription:
-      "Tailor-made web applications, internal company portals, workflow automation tools, database systems, and secure REST APIs built for business efficiency.",
+      "Customized software applications, internal company portals, workflow automation tools, database systems, and secure REST APIs built for business efficiency.",
     iconName: "Code2",
     overview:
-      "Every business possesses unique competitive advantages, operational nuances, and workflows that generic SaaS tools cannot accommodate without painful compromises. IraSoft Technologies designs and builds custom software from the ground up, giving you full ownership, scalability, and an exact fit for your organizational goals.",
+      "Every business possesses unique competitive advantages, operational nuances, and workflows that generic SaaS tools cannot accommodate without painful compromises. IraSoft Technologies designs and builds customized software from the ground up, delivering industry-specific software solutions with full ownership, scalability, and an exact fit for your organizational goals.",
     businessProblemsSolved: [
       "Eliminates subscription fatigue and per-user licensing fees of generic SaaS software.",
       "Bridges gaps between incompatible legacy systems with modern API integrations.",
@@ -676,11 +684,11 @@ export const SERVICES: ServiceItem[] = [
     title: "IT Support & Technology Consulting",
     shortTitle: "IT Support & Consulting",
     badge: "Operational Reliability",
-    heroHeadline: "Reliable Technology Support for Your Business",
+    heroHeadline: "Infrastructure Software Solutions & IT Support for Your Business",
     heroSubheadline:
-      "Dependable technical guidance, proactive software maintenance, infrastructure assistance, and troubleshooting to keep your business running smoothly.",
+      "Dependable infrastructure software solutions, proactive maintenance, cloud architecture assistance, and troubleshooting to keep your business running smoothly.",
     shortDescription:
-      "Technical consultation, software maintenance, bug fixing, cloud deployment assistance, server monitoring, and IT infrastructure advisory.",
+      "Infrastructure software solutions, technical consultation, software maintenance, bug fixing, cloud deployment assistance, server monitoring, and IT advisory.",
     iconName: "Headphones",
     overview:
       "Technology should empower your business, not introduce daily stress. When systems slow down, databases crash, or cloud deployments fail, your team loses valuable time. IraSoft Technologies serves as your dependable technical partner, providing proactive maintenance, architectural guidance, and rapid troubleshooting whenever technical issues arise.",
@@ -701,8 +709,8 @@ export const SERVICES: ServiceItem[] = [
         description: "Investigating errors, fixing broken workflows, and optimizing database queries in existing applications."
       },
       {
-        title: "Cloud & Deployment Support",
-        description: "Configuring VPS servers, Vercel, AWS, domain DNS records, SSL certificates, and transactional email deliverability."
+        title: "Infrastructure Software Solutions & Cloud Support",
+        description: "Designing and managing VPS servers, Vercel, AWS, domain DNS records, SSL certificates, CI/CD pipelines, and transactional email infrastructure."
       },
       {
         title: "Data Backup & Recovery Planning",
