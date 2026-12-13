@@ -10,12 +10,13 @@ export const metadata = constructMetadata({
   description:
     "Review the terms of use for the IraSoft Technologies corporate website and online enquiry services.",
   path: "/terms",
+  includeDefaultKeywords: false,
 });
 
 export default function TermsPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Terms & Conditions" }]} />
+      <Breadcrumbs items={[{ label: "Terms & Conditions" }]} currentPath="/terms" />
 
       <section className="py-16 sm:py-20 bg-transparent">
         <Container size="narrow">

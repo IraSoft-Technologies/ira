@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { getBreadcrumbSchema } from "@/lib/seo/schema";
 
 export interface BreadcrumbItem {
   label: string;
@@ -10,13 +11,37 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
+  currentPath?: string;
 }
 
-export function Breadcrumbs({ items }: BreadcrumbsProps) {
+/**
+ * Renders accessible breadcrumb navigation alongside BreadcrumbList JSON-LD structured data.
+ */
+export function Breadcrumbs({ items, currentPath }: BreadcrumbsProps) {
+  const schemaItems = [
+    { name: "Home", url: "/" },
+    ...items.map((item, index) => {
+      const isLast = index === items.length - 1;
+      return {
+        name: item.label,
+        url: item.href || (isLast ? currentPath : undefined),
+      };
+    }),
+  ];
+
+  const breadcrumbSchema = getBreadcrumbSchema(schemaItems);
+
   return (
     <div className="bg-white/55 backdrop-blur-md border-b border-slate-200/60 py-3 text-xs sm:text-sm">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Container>
-        <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-slate-500 overflow-x-auto whitespace-nowrap py-0.5">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center space-x-2 text-slate-500 overflow-x-auto whitespace-nowrap py-0.5"
+        >
           <Link
             href="/"
             className="flex items-center gap-1 hover:text-brand-navy transition-colors text-slate-500"
@@ -50,4 +75,3 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
     </div>
   );
 }
-

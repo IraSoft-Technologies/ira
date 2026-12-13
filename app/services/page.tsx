@@ -6,8 +6,10 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageCtaBanner } from "@/components/ui/PageCtaBanner";
 import { SERVICES } from "@/data/services";
 import { constructMetadata } from "@/lib/seo/metadata";
+import { getCollectionPageSchema } from "@/lib/seo/schema";
 import {
   Boxes,
   Hotel,
@@ -31,16 +33,41 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 export const metadata = constructMetadata({
-  title: "Technology Services | IraSoft Technologies",
+  title: "Software, Odoo ERP & AI Services | IraSoft Technologies",
   description:
-    "Explore our complete range of technology services: Odoo ERP development, hotel management software, custom software, AI automation, website engineering, digital marketing, and IT consulting.",
+    "Explore IraSoft Technologies services: Odoo ERP customization, hotel & resort PMS software, custom web applications, AI automation, digital marketing & IT support.",
   path: "/services",
+  keywords: [
+    "Odoo ERP Development Services",
+    "Hotel Management Software India",
+    "Custom Software Development",
+    "AI Automation Services",
+    "Corporate Website Development",
+    "Digital Marketing & Meta Ads",
+    "IT Support & Consulting",
+  ],
 });
 
 export default function ServicesPage() {
+  const collectionSchema = getCollectionPageSchema({
+    name: "IraSoft Technologies Services",
+    description:
+      "End-to-end Odoo ERP, Hotel PMS, custom software, AI automation, web development, digital marketing, and IT consulting services.",
+    url: "/services",
+    items: SERVICES.map((s) => ({
+      name: s.title,
+      description: s.shortDescription,
+      url: `/services/${s.slug}`,
+    })),
+  });
+
   return (
     <>
-      <Breadcrumbs items={[{ label: "Services" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <Breadcrumbs items={[{ label: "Services" }]} currentPath="/services" />
 
       {/* Header */}
       <section className="py-16 sm:py-20 bg-transparent border-b border-slate-200/60">
@@ -153,6 +180,11 @@ export default function ServicesPage() {
           </div>
         </Container>
       </section>
+
+      <PageCtaBanner
+        title="Ready to Build or Modernize Your Business Systems?"
+        description="Tell us about your operational goals—our engineering team will evaluate your workflow and share a clear scope and proposal."
+      />
     </>
   );
 }

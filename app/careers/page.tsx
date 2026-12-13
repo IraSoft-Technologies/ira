@@ -5,12 +5,13 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { CareersBoard } from "@/components/careers/CareersBoard";
 import { getOpenJobs } from "@/data/careers";
 import { constructMetadata } from "@/lib/seo/metadata";
+import { getJobPostingSchema } from "@/lib/seo/schema";
 import { Code2, Cpu, Layers, ShieldCheck } from "lucide-react";
 
 export const metadata = constructMetadata({
-  title: "Careers at IraSoft Technologies | Join Our Engineering & Digital Team",
+  title: "Careers & Software Jobs | IraSoft Technologies",
   description:
-    "Explore open roles at IraSoft Technologies across Odoo ERP development, Next.js full-stack engineering, AI workflow automation, and digital marketing. Apply directly on our website.",
+    "Explore open roles at IraSoft Technologies across Odoo ERP development, Next.js full-stack engineering, AI workflow automation, and digital marketing. Apply online.",
   path: "/careers",
   keywords: [
     "IraSoft Technologies Careers",
@@ -23,6 +24,7 @@ export const metadata = constructMetadata({
 
 export default function CareersPage() {
   const openJobs = getOpenJobs();
+  const jobSchemas = openJobs.map((job) => getJobPostingSchema(job));
 
   const culturePillars = [
     {
@@ -49,7 +51,14 @@ export default function CareersPage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Careers" }]} />
+      {jobSchemas.map((schema, index) => (
+        <script
+          key={openJobs[index].id}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
+      <Breadcrumbs items={[{ label: "Careers" }]} currentPath="/careers" />
 
       {/* Hero Section */}
       <section className="py-16 sm:py-20 bg-transparent border-b border-slate-200/60">

@@ -5,8 +5,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageCtaBanner } from "@/components/ui/PageCtaBanner";
 import { INDUSTRIES } from "@/data/industries";
 import { constructMetadata } from "@/lib/seo/metadata";
+import { getCollectionPageSchema } from "@/lib/seo/schema";
 import {
   Hotel,
   Factory,
@@ -32,16 +34,39 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 export const metadata = constructMetadata({
-  title: "Industries We Serve | IraSoft Technologies",
+  title: "Industry Software & ERP Solutions | IraSoft Technologies",
   description:
-    "Explore how IraSoft Technologies delivers customized software, Odoo ERP, and AI automation tailored to hospitality, manufacturing, retail, education, professional services, and startups.",
+    "Custom software, Odoo ERP & AI automation for hospitality, manufacturing, retail distribution, education, professional services & startups. Get a custom scope.",
   path: "/industries",
+  keywords: [
+    "Hospitality & Resort Software India",
+    "Manufacturing Odoo ERP India",
+    "Retail & Wholesale Distribution ERP",
+    "Education Student Portal Software",
+    "Startup MVP & SaaS Development",
+  ],
 });
 
 export default function IndustriesPage() {
+  const collectionSchema = getCollectionPageSchema({
+    name: "Industries Served by IraSoft Technologies",
+    description:
+      "Tailored software, ERP, and automation solutions across hospitality, manufacturing, retail, education, professional services, and startups.",
+    url: "/industries",
+    items: INDUSTRIES.map((ind) => ({
+      name: ind.name,
+      description: ind.shortDescription,
+      url: `/industries#${ind.slug}`,
+    })),
+  });
+
   return (
     <>
-      <Breadcrumbs items={[{ label: "Industries" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <Breadcrumbs items={[{ label: "Industries" }]} currentPath="/industries" />
 
       {/* Header */}
       <section className="py-16 sm:py-20 bg-transparent border-b border-slate-200/60">
@@ -173,6 +198,11 @@ export default function IndustriesPage() {
           </div>
         </Container>
       </section>
+
+      <PageCtaBanner
+        title="Need Software Tailored to Your Industry Workflows?"
+        description="Share your operational bottlenecks and our team will recommend the right ERP, hospitality, or custom software architecture."
+      />
     </>
   );
 }

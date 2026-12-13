@@ -6,13 +6,20 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { SocialChannelButtons } from "@/components/layout/SocialChannels";
 import { COMPANY } from "@/data/company";
 import { constructMetadata } from "@/lib/seo/metadata";
+import { getContactPageSchema } from "@/lib/seo/schema";
 import { Mail, Phone, Globe, MessageSquare, ShieldCheck, Clock } from "lucide-react";
 
 export const metadata = constructMetadata({
-  title: "Contact IraSoft Technologies | Discuss Your Project",
+  title: "Contact Us & Request a Quote | IraSoft Technologies",
   description:
-    "Get in touch with IraSoft Technologies. Request a consultation for custom software development, Odoo ERP implementation, hotel management systems, or AI automation.",
+    "Contact IraSoft Technologies for Odoo ERP, Hotel PMS, custom software, AI automation & web development. Call or WhatsApp +91 76709 43285, or send your project brief.",
   path: "/contact",
+  keywords: [
+    "Contact IraSoft Technologies",
+    "Request Software Quote India",
+    "Odoo ERP Consultation",
+    "Hotel PMS Demo Request",
+  ],
 });
 
 interface ContactPageProps {
@@ -23,10 +30,15 @@ interface ContactPageProps {
 
 export default function ContactPage({ searchParams }: ContactPageProps) {
   const initialService = searchParams?.service || "";
+  const contactSchema = getContactPageSchema();
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Contact Us" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+      />
+      <Breadcrumbs items={[{ label: "Contact Us" }]} currentPath="/contact" />
 
       {/* Hero Header */}
       <section className="py-16 sm:py-20 bg-transparent border-b border-slate-200/60">

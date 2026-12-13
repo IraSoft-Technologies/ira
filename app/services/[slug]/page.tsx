@@ -12,7 +12,6 @@ import { constructMetadata } from "@/lib/seo/metadata";
 import {
   getServiceSchema,
   getFaqPageSchema,
-  getBreadcrumbSchema,
   getSoftwareApplicationSchema,
 } from "@/lib/seo/schema";
 import {
@@ -334,93 +333,92 @@ export async function generateMetadata({ params }: ServicePageProps) {
 
   const seoData: Record<
     string,
-    { title: string; description: string; keywords: string[] }
+    { title: string; description: string; keywords: string[]; ogImage?: string }
   > = {
     "odoo-erp": {
-      title: "Odoo ERP Development & Customization Company | IraSoft Technologies",
+      title: "Odoo ERP Development & Customization | IraSoft Technologies",
       description:
-        "Expert Odoo ERP implementation, custom module development, accounting, multi-warehouse inventory, and workflow automation by IraSoft Technologies.",
+        "End-to-end Odoo ERP implementation, custom Python modules, GST accounting, multi-warehouse inventory & payroll automation. Schedule an Odoo consultation.",
+      ogImage: "/images/projects/odoo-erp-app-suite.jpg",
       keywords: [
-        "Odoo ERP Development Company",
-        "Odoo ERP Customization India",
+        "Odoo ERP Development Company India",
+        "Odoo ERP Customization",
         "Odoo Implementation Partner",
         "Custom Odoo Module Development",
-        "Odoo Warehouse and Inventory Management",
-        "Odoo ERP Consulting Services",
+        "Odoo Inventory & Payroll Automation",
       ],
     },
     "hotel-management": {
-      title: "Hotel PMS Software Solutions & Resort Management System | IraSoft Technologies",
+      title: "Hotel PMS & Resort Management Software | IraSoft Technologies",
       description:
-        "Comprehensive Hotel PMS software solutions and resort property management system covering room availability calendar, front desk check-in, mobile housekeeping, guest folios, and daily revenue flash reports.",
+        "All-in-one Hotel & Resort PMS software: live room availability matrix, express check-in, mobile housekeeping, Form C compliance & daily flash reports.",
+      ogImage: "/images/projects/hotel-calendar-matrix.jpg",
       keywords: [
         "Hotel PMS Software Solutions",
-        "Hotel PMS Software Company",
-        "Resort Management Software India",
+        "Hotel Management Software India",
+        "Resort Management System",
         "Hospitality Property Management System",
-        "Front Desk Hotel Reservation Software",
-        "Housekeeping Room Turnover Software",
-        "Hotel Management Suite India",
+        "Front Desk & Housekeeping Software",
       ],
     },
     "custom-software": {
-      title: "Custom Software Development Company | IraSoft Technologies",
+      title: "Custom Software & Portal Development | IraSoft Technologies",
       description:
-        "Bespoke business applications, web portals, workflow engines, and enterprise database software engineered for your unique business workflows.",
+        "Tailor-made business applications, client portals, workflow engines & REST APIs engineered around your exact business rules. Request a technical scope.",
+      ogImage: "/images/services/cs1.jpg",
       keywords: [
         "Custom Software Development Company",
         "Bespoke Software Development India",
-        "Enterprise Web Application Development",
-        "Business Portal Development",
-        "Custom Software Engineering Services",
+        "Enterprise Web Portal Development",
+        "Workflow Automation Software",
       ],
     },
     "ai-automation": {
-      title: "AI Automation & Intelligent Document Processing Solutions | IraSoft Technologies",
+      title: "AI Automation & Document Processing | IraSoft Technologies",
       description:
-        "Transform business workflows with custom AI assistants, automated invoice extraction, private enterprise knowledge search (RAG), and autonomous task agents.",
+        "Automate invoice extraction, private enterprise knowledge search (RAG) & customer workflows with custom AI agents built for accuracy and data privacy.",
+      ogImage: "/images/services/IA.jpg",
       keywords: [
         "AI Automation Services India",
         "Intelligent Document Processing",
         "AI Invoice Extraction",
-        "Enterprise AI Solutions",
-        "AI Process Automation Company",
+        "Enterprise RAG Knowledge Search",
       ],
     },
     "web-development": {
-      title: "Corporate Website Development Company | Next.js & React | IraSoft Technologies",
+      title: "Website Development & Next.js Apps | IraSoft Technologies",
       description:
-        "High-performance Jamstack corporate websites, e-commerce portals, and web applications engineered for sub-second speed, Google search ranking, and lead conversion.",
+        "High-speed Next.js corporate websites, booking portals & SEO-ready landing pages engineered to rank on Google and convert visitors into qualified leads.",
+      ogImage: "/images/brand/web_development.jpg",
       keywords: [
-        "Corporate Website Development Company",
-        "Next.js Development Company",
-        "Professional Website Design India",
-        "Custom Web Application Development",
-        "High Speed Corporate Websites",
+        "Next.js Website Development Company",
+        "Corporate Website Design India",
+        "SEO-Ready Business Websites",
+        "Resort Direct Booking Portal",
       ],
     },
     "digital-marketing": {
-      title: "Digital Marketing & Meta Ads Management Services | IraSoft Technologies",
+      title: "Digital Marketing, SEO & Meta Ads | IraSoft Technologies",
       description:
-        "Targeted Meta (Facebook & Instagram) ad campaigns, search engine optimization (SEO), brand storytelling, and high-converting lead generation funnels.",
+        "Drive qualified B2B and hospitality leads with targeted Meta (Facebook & Instagram) ads, technical SEO, conversion landing pages & ROI reporting.",
+      ogImage: "/images/brand/digital_marketing.jpg",
       keywords: [
         "Digital Marketing Services India",
-        "Meta Ads Management",
-        "B2B Lead Generation Company",
-        "SEO Services for Businesses",
-        "Social Media Marketing Strategy",
+        "Meta Ads Management Company",
+        "B2B Lead Generation Agency",
+        "Technical SEO Services",
       ],
     },
     "it-support": {
-      title: "IT Support & Technology Consulting Services | IraSoft Technologies",
+      title: "IT Support & Technology Consulting | IraSoft Technologies",
       description:
-        "Dependable technical consulting, server maintenance, cloud deployments, software troubleshooting, and ongoing application support for growing businesses.",
+        "Proactive cloud deployment, server maintenance, application troubleshooting & technical consulting to keep your websites, ERPs & systems reliable.",
+      ogImage: "/images/services/its1.png",
       keywords: [
-        "IT Support Company",
-        "Technology Consulting Services",
-        "Cloud Deployment Support",
-        "Software Maintenance Services",
-        "Server Troubleshooting Support",
+        "IT Support & Technology Consulting",
+        "Cloud Deployment Support India",
+        "Odoo & Web Application Maintenance",
+        "Server Security & Performance Audits",
       ],
     },
   };
@@ -435,6 +433,8 @@ export async function generateMetadata({ params }: ServicePageProps) {
     title: currentSeo.title,
     description: currentSeo.description,
     keywords: currentSeo.keywords,
+    ogImage: currentSeo.ogImage || SERVICE_SCREENSHOTS[service.slug]?.src,
+    ogAlt: SERVICE_SCREENSHOTS[service.slug]?.caption || service.title,
     path: `/services/${service.slug}`,
   });
 }
@@ -455,10 +455,6 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
     serviceType: service.badge,
     url: `/services/${service.slug}`,
   });
-  const breadcrumbSchema = getBreadcrumbSchema([
-    { name: "Services", url: "/services" },
-    { name: service.shortTitle, url: `/services/${service.slug}` },
-  ]);
   const faqSchema = service.faqs?.length ? getFaqPageSchema(service.faqs) : null;
   const softwareSchema =
     service.slug === "hotel-management"
@@ -471,17 +467,23 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
           url: `/services/${service.slug}`,
           image: serviceScreenshot?.src,
         })
-      : null;
+      : service.slug === "odoo-erp"
+        ? getSoftwareApplicationSchema({
+            name: "IraSoft Odoo ERP & Payroll Implementation Suite",
+            description:
+              "Customized Odoo Community and Enterprise ERP covering multi-warehouse inventory, GST accounting, HR & payroll automation, CRM, and manufacturing workflows.",
+            applicationCategory: "ERPApplication",
+            operatingSystem: "Cloud, Web Browser, Linux",
+            url: `/services/${service.slug}`,
+            image: serviceScreenshot?.src,
+          })
+        : null;
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       {faqSchema && (
         <script
@@ -501,6 +503,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
           { label: "Services", href: "/services" },
           { label: service.shortTitle },
         ]}
+        currentPath={`/services/${service.slug}`}
       />
 
       {/* Hero Header */}
@@ -547,7 +550,7 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
                   <div className={`relative ${serviceScreenshot.aspectClass || "aspect-[16/10]"} w-full bg-slate-50 overflow-hidden`}>
                     <Image
                       src={serviceScreenshot.src}
-                      alt={service.title}
+                      alt={`${service.title} - ${serviceScreenshot.caption}`}
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 50vw"
@@ -809,6 +812,22 @@ export default function ServiceDetailPage({ params }: ServicePageProps) {
                 Discuss on WhatsApp
               </Button>
             </div>
+            <p className="text-xs text-slate-400 pt-1">
+              Call directly:{" "}
+              <a
+                href={`tel:${COMPANY.phone.raw}`}
+                className="text-teal-300 hover:underline font-medium"
+              >
+                {COMPANY.phone.display}
+              </a>{" "}
+              <span className="text-slate-600">/</span>{" "}
+              <a
+                href={`tel:${COMPANY.phone.secondary.raw}`}
+                className="text-slate-300 hover:text-white hover:underline font-medium"
+              >
+                {COMPANY.phone.secondary.display}
+              </a>
+            </p>
           </div>
         </Container>
       </section>

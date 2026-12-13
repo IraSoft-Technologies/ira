@@ -7,7 +7,8 @@ import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ARTICLES, getArticleBySlug } from "@/data/insights";
 import { constructMetadata } from "@/lib/seo/metadata";
-import { Calendar, Clock, User, ArrowLeft, ArrowRight, CheckCircle2, Bookmark } from "lucide-react";
+import { getArticleSchema, toIsoDate } from "@/lib/seo/schema";
+import { Calendar, Clock, User, ArrowLeft, ArrowRight, CheckCircle2, Bookmark, MessageSquare } from "lucide-react";
 import { COMPANY } from "@/data/company";
 
 interface ArticlePageProps {
@@ -22,14 +23,28 @@ export async function generateStaticParams() {
   }));
 }
 
+const CATEGORY_SERVICE_CTA: Record<string, { label: string; href: string }> = {
+  "odoo-erp": { label: "Odoo ERP Development & Customization", href: "/services/odoo-erp" },
+  "hotel-management": { label: "Hotel & Resort Management Software (PMS)", href: "/services/hotel-management" },
+  "custom-software": { label: "Custom Software Development", href: "/services/custom-software" },
+  "ai-automation": { label: "AI & Intelligent Automation", href: "/services/ai-automation" },
+  "web-development": { label: "Professional Website Development", href: "/services/web-development" },
+  "digital-transformation": { label: "Explore All Technology Services", href: "/services" },
+};
+
 export async function generateMetadata({ params }: ArticlePageProps) {
   const article = getArticleBySlug(params.slug);
   if (!article) return {};
 
   return constructMetadata({
-    title: `${article.title} | ${COMPANY.name} Insights`,
+    title: `${article.title} | ${COMPANY.name}`,
     description: article.summary,
     path: `/insights/${article.slug}`,
+    type: "article",
+    publishedTime: toIsoDate(article.publishedDate),
+    authors: [article.author.name],
+    section: article.categoryLabel,
+    keywords: [article.categoryLabel, ...article.relatedTopics],
   });
 }
 
@@ -41,14 +56,29 @@ export default function ArticleDetailPage({ params }: ArticlePageProps) {
   }
 
   const relatedArticles = ARTICLES.filter((a) => a.id !== article.id).slice(0, 2);
+  const serviceCta = CATEGORY_SERVICE_CTA[article.category];
+  const articleSchema = getArticleSchema({
+    title: article.title,
+    description: article.summary,
+    url: `/insights/${article.slug}`,
+    publishedDate: article.publishedDate,
+    authorName: article.author.name,
+    section: article.categoryLabel,
+    keywords: [article.categoryLabel, ...article.relatedTopics],
+  });
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <Breadcrumbs
         items={[
           { label: "Insights", href: "/insights" },
           { label: article.title },
         ]}
+        currentPath={`/insights/${article.slug}`}
       />
 
       <article className="py-16 sm:py-20 bg-transparent">
@@ -156,8 +186,43 @@ export default function ArticleDetailPage({ params }: ArticlePageProps) {
             </div>
           </div>
 
+          {/* Contextual Service Conversion Box */}
+          <div className="mt-10 p-6 rounded-2xl bg-brand-navy text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-teal-300">
+                Put This Into Practice
+              </span>
+              <h3 className="text-lg font-bold text-white">
+                Need help with {article.categoryLabel}?
+              </h3>
+              <p className="text-xs text-slate-300">
+                Speak with our engineering team or chat directly on WhatsApp ({COMPANY.phone.display}).
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+              {serviceCta && (
+                <Link
+                  href={serviceCta.href}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors"
+                >
+                  <span>Explore Service</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              )}
+              <a
+                href={COMPANY.phone.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+              >
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
           {/* Back & CTA */}
-          <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             <Link
               href="/insights"
               className="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-brand-navy"
@@ -166,7 +231,15 @@ export default function ArticleDetailPage({ params }: ArticlePageProps) {
               <span>Back to all insights</span>
             </Link>
 
-            <Button href="/contact" variant="teal" size="md">
+            <Button
+              href={
+                serviceCta
+                  ? `/contact?service=${encodeURIComponent(serviceCta.label)}`
+                  : "/contact"
+              }
+              variant="teal"
+              size="md"
+            >
               <span>Discuss Your Project With Us</span>
               <ArrowRight className="w-4 h-4" />
             </Button>

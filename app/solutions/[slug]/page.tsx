@@ -6,8 +6,10 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageCtaBanner } from "@/components/ui/PageCtaBanner";
 import { SOLUTIONS, getSolutionBySlug } from "@/data/solutions";
 import { constructMetadata } from "@/lib/seo/metadata";
+import { getServiceSchema, getSoftwareApplicationSchema } from "@/lib/seo/schema";
 import {
   ArrowRight,
   CheckCircle2,
@@ -34,39 +36,44 @@ export async function generateMetadata({ params }: SolutionPageProps) {
   const solution = getSolutionBySlug(params.slug);
   if (!solution) return {};
 
-  const seoData: Record<string, { title: string; description: string; keywords: string[] }> = {
+  const seoData: Record<
+    string,
+    { title: string; description: string; keywords: string[]; ogImage?: string }
+  > = {
     "hotel-management-system": {
-      title: "Hotel & Resort Management Solutions (Mouli PMS Suite) | IraSoft Technologies",
+      title: "Hotel & Resort PMS Platform | IraSoft Technologies",
       description:
-        "Complete hotel & resort management software suite with real-time room availability matrix, front desk check-in, housekeeping boards, and daily revenue reporting.",
+        "Complete hotel & resort PMS software suite with live room availability matrix, express front-desk check-in, housekeeping mobile boards & daily flash reports.",
+      ogImage: "/images/projects/hotel-calendar-matrix.jpg",
       keywords: [
         "Hotel Management System",
-        "Resort Management Software",
+        "Resort Management Software India",
         "Hospitality PMS Software",
         "Mouli Hotels Management Suite",
-        "Front Desk Hotel System",
+        "Front Desk & Housekeeping PMS",
       ],
     },
     "enterprise-erp": {
-      title: "Connected Enterprise ERP Solutions & Payroll Suite | IraSoft Technologies",
+      title: "Enterprise Odoo ERP & Payroll Suite | IraSoft Technologies",
       description:
-        "Unify master data, multi-warehouse inventory, procurement, and automated employee payroll under a scalable enterprise ERP system.",
+        "Unify master data, multi-warehouse inventory, GST billing, procurement & automated employee payroll under a scalable Enterprise Odoo ERP platform.",
+      ogImage: "/images/projects/odoo-erp-app-suite.jpg",
       keywords: [
         "Enterprise ERP System",
-        "Odoo ERP Solutions",
+        "Odoo ERP Solutions India",
         "Automated Employee Payroll Software",
         "Multi-Warehouse Management ERP",
-        "Business ERP India",
       ],
     },
     "ai-workflow-automation": {
-      title: "Intelligent AI Workflow Automation & Document Intelligence | IraSoft Technologies",
+      title: "AI Workflow & Document Automation | IraSoft Technologies",
       description:
-        "Eliminate manual operational bottlenecks with private business AI agents, automated document extraction, and workflow bots.",
+        "Eliminate manual bottlenecks with private business AI agents, automated invoice extraction, RAG knowledge search & workflow automation.",
+      ogImage: "/images/services/IA.jpg",
       keywords: [
         "AI Workflow Automation",
         "Intelligent Document Processing",
-        "Business AI Agents",
+        "Business AI Agents India",
         "Enterprise Automation Solutions",
       ],
     },
@@ -82,6 +89,8 @@ export async function generateMetadata({ params }: SolutionPageProps) {
     title: currentSeo.title,
     description: currentSeo.description,
     keywords: currentSeo.keywords,
+    ogImage: currentSeo.ogImage || SOLUTION_SCREENSHOTS[solution.id]?.src,
+    ogAlt: SOLUTION_SCREENSHOTS[solution.id]?.caption || solution.title,
     path: `/solutions/${solution.slug}`,
   });
 }
@@ -125,6 +134,30 @@ const SOLUTION_SCREENSHOTS: Record<
   },
 };
 
+const SOLUTION_RELATED_LINKS: Record<
+  string,
+  { serviceLabel: string; serviceHref: string; caseStudyLabel: string; caseStudyHref: string }
+> = {
+  "hotel-management-system": {
+    serviceLabel: "Hotel & Resort Management Software Service",
+    serviceHref: "/services/hotel-management",
+    caseStudyLabel: "Mouli Hotels & Resorts Case Study",
+    caseStudyHref: "/portfolio/hotel-resort-management-suite",
+  },
+  "enterprise-erp": {
+    serviceLabel: "Odoo ERP Development & Customization Service",
+    serviceHref: "/services/odoo-erp",
+    caseStudyLabel: "Enterprise Odoo ERP & Payroll Case Study",
+    caseStudyHref: "/portfolio/odoo-erp-wholesale-distribution",
+  },
+  "ai-workflow-automation": {
+    serviceLabel: "AI & Intelligent Automation Service",
+    serviceHref: "/services/ai-automation",
+    caseStudyLabel: "AI Invoice & Document Extraction Blueprint",
+    caseStudyHref: "/portfolio/ai-document-extraction-agent",
+  },
+};
+
 export default function SolutionDetailPage({ params }: SolutionPageProps) {
   const solution = getSolutionBySlug(params.slug);
 
@@ -133,14 +166,36 @@ export default function SolutionDetailPage({ params }: SolutionPageProps) {
   }
 
   const screenshot = SOLUTION_SCREENSHOTS[solution.id];
+  const relatedLinks = SOLUTION_RELATED_LINKS[solution.slug];
+  const serviceSchema = getServiceSchema({
+    name: solution.title,
+    description: solution.shortDescription,
+    serviceType: solution.badge,
+    url: `/solutions/${solution.slug}`,
+  });
+  const softwareSchema = getSoftwareApplicationSchema({
+    name: solution.title,
+    description: solution.shortDescription,
+    url: `/solutions/${solution.slug}`,
+    image: screenshot?.src,
+  });
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      />
       <Breadcrumbs
         items={[
           { label: "Solutions", href: "/solutions" },
           { label: solution.title },
         ]}
+        currentPath={`/solutions/${solution.slug}`}
       />
 
       {/* Hero */}
@@ -180,7 +235,7 @@ export default function SolutionDetailPage({ params }: SolutionPageProps) {
                   <div className={`relative ${screenshot.aspectClass || "aspect-[16/10]"} w-full bg-slate-50`}>
                     <Image
                       src={screenshot.src}
-                      alt={solution.title}
+                      alt={`${solution.title} - ${screenshot.caption}`}
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 50vw"
@@ -322,8 +377,42 @@ export default function SolutionDetailPage({ params }: SolutionPageProps) {
               </div>
             </div>
           </div>
+
+          {relatedLinks && (
+            <div className="mt-12 p-6 bg-white/95 rounded-2xl border border-slate-200/90 shadow-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="text-sm">
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-teal block">
+                  Explore Further
+                </span>
+                <p className="font-semibold text-brand-navy mt-0.5">
+                  Review full engineering capabilities or inspect our live deployment showcase.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href={relatedLinks.serviceHref}
+                  className="text-xs font-bold text-brand-navy hover:text-brand-teal bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-lg transition-colors"
+                >
+                  {relatedLinks.serviceLabel} →
+                </Link>
+                <Link
+                  href={relatedLinks.caseStudyHref}
+                  className="text-xs font-bold text-brand-teal hover:text-brand-teal-dark bg-teal-50 border border-teal-200 px-3.5 py-2 rounded-lg transition-colors"
+                >
+                  {relatedLinks.caseStudyLabel} →
+                </Link>
+              </div>
+            </div>
+          )}
         </Container>
       </section>
+
+      <PageCtaBanner
+        title={`Ready to Deploy ${solution.title}?`}
+        description="Speak with our engineering team to schedule a live walkthrough and receive a tailored implementation roadmap."
+        ctaLabel="Schedule Solution Demo"
+        ctaHref={`/contact?service=${encodeURIComponent(solution.title)}`}
+      />
     </>
   );
 }

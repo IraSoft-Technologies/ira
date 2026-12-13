@@ -10,12 +10,13 @@ export const metadata = constructMetadata({
   description:
     "Information about how IraSoft Technologies uses cookies and similar technologies on our website.",
   path: "/cookie-policy",
+  includeDefaultKeywords: false,
 });
 
 export default function CookiePolicyPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Cookie Policy" }]} />
+      <Breadcrumbs items={[{ label: "Cookie Policy" }]} currentPath="/cookie-policy" />
 
       <section className="py-16 sm:py-20 bg-transparent">
         <Container size="narrow">

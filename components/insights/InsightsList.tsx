@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ARTICLES, INSIGHT_CATEGORIES } from "@/data/insights";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -9,15 +10,27 @@ import { Search, Clock, Calendar, ArrowRight, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function InsightsList() {
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
   const [activeCategory, setActiveCategory] = useState("all");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
 
+  useEffect(() => {
+    const q = searchParams.get("q") || "";
+    if (q) setSearchQuery(q);
+  }, [searchParams]);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredArticles = ARTICLES.filter((article) => {
     const matchesCategory =
       activeCategory === "all" || article.category === activeCategory;
     const matchesSearch =
-      article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      article.summary.toLowerCase().includes(searchQuery.toLowerCase());
+      !normalizedQuery ||
+      article.title.toLowerCase().includes(normalizedQuery) ||
+      article.summary.toLowerCase().includes(normalizedQuery) ||
+      article.relatedTopics.some((topic) =>
+        topic.toLowerCase().includes(normalizedQuery)
+      );
     return matchesCategory && matchesSearch;
   });
 

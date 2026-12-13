@@ -6,15 +6,24 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { PageCtaBanner } from "@/components/ui/PageCtaBanner";
 import { SOLUTIONS } from "@/data/solutions";
 import { constructMetadata } from "@/lib/seo/metadata";
+import { getCollectionPageSchema } from "@/lib/seo/schema";
 import { ArrowRight, Check, Sparkles, Building, Layers, Zap } from "lucide-react";
 
 export const metadata = constructMetadata({
-  title: "Enterprise Technology Solutions | IraSoft Technologies",
+  title: "Hotel PMS, Enterprise ERP & AI Solutions | IraSoft Technologies",
   description:
-    "Connected business solutions including our Complete Hotel & Resort Management Suite, Enterprise ERP systems, and AI-powered workflow automation.",
+    "Deploy connected business platforms: Hotel & Resort PMS Suite, Enterprise Odoo ERP with automated payroll, and AI workflow automation tailored to your operations.",
   path: "/solutions",
+  ogImage: "/images/projects/hotel-calendar-matrix.jpg",
+  keywords: [
+    "Hotel & Resort Management System",
+    "Enterprise Odoo ERP Solution",
+    "AI Workflow Automation Platform",
+    "Hospitality PMS Software India",
+  ],
 });
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -24,9 +33,25 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 export default function SolutionsPage() {
+  const collectionSchema = getCollectionPageSchema({
+    name: "IraSoft Engineered Business Solutions",
+    description:
+      "Connected operational platforms for hospitality management, enterprise ERP & payroll, and AI workflow automation.",
+    url: "/solutions",
+    items: SOLUTIONS.map((sol) => ({
+      name: sol.title,
+      description: sol.shortDescription,
+      url: `/solutions/${sol.slug}`,
+    })),
+  });
+
   return (
     <>
-      <Breadcrumbs items={[{ label: "Solutions" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <Breadcrumbs items={[{ label: "Solutions" }]} currentPath="/solutions" />
 
       <section className="py-16 sm:py-20 bg-transparent border-b border-slate-200/60">
         <Container className="text-center">
@@ -128,6 +153,12 @@ export default function SolutionsPage() {
           </div>
         </Container>
       </section>
+
+      <PageCtaBanner
+        title="Want a Live Walkthrough of Any Solution?"
+        description="Book a tailored demo of our Hotel PMS Suite, Enterprise Odoo ERP, or AI automation workflows with our engineering specialists."
+        ctaLabel="Schedule Solution Demo"
+      />
     </>
   );
 }

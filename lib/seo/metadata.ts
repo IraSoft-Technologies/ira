@@ -7,54 +7,91 @@ interface PageSeoProps {
   path?: string;
   keywords?: string[];
   ogImage?: string;
+  ogAlt?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  authors?: string[];
+  section?: string;
+  includeDefaultKeywords?: boolean;
+  noIndex?: boolean;
 }
 
+const BRAND_KEYWORDS = [
+  "IraSoft Technologies",
+  "IraSoft Tech",
+  "IraSoft",
+  "irasofttech.in",
+];
+
+const CORE_SERVICE_KEYWORDS = [
+  "Odoo ERP Development Company India",
+  "Odoo ERP Customization",
+  "Hotel Management Software India",
+  "Hotel PMS Software Solutions",
+  "Resort Management System",
+  "Custom Software Development Company",
+  "AI Automation Services",
+  "Website Development Company India",
+  "Next.js Development Company",
+  "Digital Marketing & Meta Ads Services",
+  "IT Support & Technology Consulting",
+];
+
+/**
+ * Builds consistent Next.js Metadata including canonical URLs, OpenGraph, Twitter cards,
+ * and focused keywords for search engines and social previews.
+ */
 export function constructMetadata({
   title,
   description,
   path = "",
   keywords = [],
   ogImage = "/images/logo_with_name_bg.png",
+  ogAlt,
+  type = "website",
+  publishedTime,
+  authors,
+  section,
+  includeDefaultKeywords = true,
+  noIndex = false,
 }: PageSeoProps): Metadata {
-  const url = `${COMPANY.websiteUrl}${path.startsWith("/") ? path : `/${path}`}`;
-  const fullTitle = title.includes(COMPANY.name) ? title : `${title} | ${COMPANY.name}`;
+  const normalizedPath =
+    !path || path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  const url = `${COMPANY.websiteUrl}${normalizedPath}`;
+  const fullTitle = title.includes(COMPANY.name)
+    ? title
+    : `${title} | ${COMPANY.name}`;
+  const imageAlt = ogAlt || `${fullTitle} - ${COMPANY.tagline}`;
 
-  const brandKeywords = [
-    "IraSoft Technologies",
-    "IraSoft Tech",
-    "Ira Soft Technologies",
-    "Ira Soft Tech",
-    "IraSoft",
-    "Ira Soft",
-    "irasofttech.in",
-    "irasofttech",
-  ];
+  const defaultPool =
+    keywords.length > 0
+      ? BRAND_KEYWORDS
+      : includeDefaultKeywords
+        ? [...BRAND_KEYWORDS, ...CORE_SERVICE_KEYWORDS]
+        : BRAND_KEYWORDS;
 
-  const serviceKeywords = [
-    "Odoo ERP Development Company",
-    "Odoo ERP Customization India",
-    "Odoo Implementation Partner",
-    "Custom Odoo Module Development",
-    "Hotel Management Software Company",
-    "Resort Management Software India",
-    "Hotel PMS Software Solutions",
-    "Hospitality Management System",
-    "Custom Software Development Company",
-    "Enterprise Software Solutions",
-    "AI Automation Services",
-    "Intelligent Document Processing",
-    "AI Business Automation",
-    "Website Development Company",
-    "Corporate Website Design",
-    "Next.js Development Company",
-    "Digital Marketing Services India",
-    "Meta Ads Management",
-    "IT Support & Technology Consulting",
-    "Software Company in Andhra Pradesh",
-    "Top Software Company India",
-  ];
+  const allKeywords = Array.from(
+    new Set([
+      ...keywords,
+      ...(includeDefaultKeywords ? defaultPool : BRAND_KEYWORDS),
+    ])
+  );
 
-  const allKeywords = Array.from(new Set([...keywords, ...brandKeywords, ...serviceKeywords]));
+  const openGraphBase = {
+    title: fullTitle,
+    description,
+    url,
+    siteName: COMPANY.name,
+    images: [
+      {
+        url: ogImage,
+        width: 1200,
+        height: 630,
+        alt: imageAlt,
+      },
+    ],
+    locale: "en_IN",
+  };
 
   return {
     title: fullTitle,
@@ -64,49 +101,50 @@ export function constructMetadata({
     alternates: {
       canonical: url,
     },
-    applicationName: "IraSoft Technologies",
+    applicationName: COMPANY.name,
     category: "technology",
-    authors: [{ name: "IraSoft Technologies", url: COMPANY.websiteUrl }],
-    creator: "IraSoft Technologies",
-    publisher: "IraSoft Technologies",
+    authors: [{ name: COMPANY.name, url: COMPANY.websiteUrl }],
+    creator: COMPANY.name,
+    publisher: COMPANY.name,
     formatDetection: {
       email: true,
       address: true,
       telephone: true,
     },
-    openGraph: {
-      title: fullTitle,
-      description,
-      url,
-      siteName: "IraSoft Technologies",
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${COMPANY.name} - ${COMPANY.tagline}`,
-        },
-      ],
-      locale: "en_IN",
-      type: "website",
-    },
+    openGraph:
+      type === "article"
+        ? {
+            ...openGraphBase,
+            type: "article",
+            publishedTime,
+            authors: authors || [COMPANY.name],
+            section,
+          }
+        : {
+            ...openGraphBase,
+            type: "website",
+          },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
       images: [ogImage],
-      creator: "@irasofttech",
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
+    robots: noIndex
+      ? {
+          index: false,
+          follow: true,
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
   };
 }

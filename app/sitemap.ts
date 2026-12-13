@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/services/${service.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
-    priority: 0.85,
+    priority: 0.9,
   }));
 
   // Dynamic Solution pages
@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/solutions/${sol.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
-    priority: 0.85,
+    priority: 0.9,
   }));
 
   // Dynamic Portfolio pages

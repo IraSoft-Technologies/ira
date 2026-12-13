@@ -9,15 +9,13 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { PROJECTS, getProjectBySlug } from "@/data/portfolio";
 import { constructMetadata } from "@/lib/seo/metadata";
+import { getProjectSchema } from "@/lib/seo/schema";
 import {
-  Layers,
   ArrowRight,
   AlertCircle,
   CheckCircle2,
-  Clock,
   Sparkles,
-  ShieldCheck,
-  Building2,
+  MessageSquare,
   Check,
 } from "lucide-react";
 import { COMPANY } from "@/data/company";
@@ -39,11 +37,27 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   if (!project) return {};
 
   return constructMetadata({
-    title: `${project.title} | ${COMPANY.name} Project Showcase`,
+    title: `${project.title} | ${COMPANY.name} Case Study`,
     description: project.shortDescription,
     path: `/portfolio/${project.slug}`,
+    ogImage: project.featuredImage,
+    ogAlt: `${project.title} — ${project.tagline}`,
+    keywords: [
+      project.title,
+      project.categoryLabel,
+      project.industry,
+      ...project.techStack,
+    ],
   });
 }
+
+const CATEGORY_TO_SERVICE: Record<string, { label: string; href: string }> = {
+  hospitality: { label: "Hotel & Resort Management Software", href: "/services/hotel-management" },
+  erp: { label: "Odoo ERP Development & Customization", href: "/services/odoo-erp" },
+  "custom-software": { label: "Custom Software Development", href: "/services/custom-software" },
+  "ai-automation": { label: "AI & Intelligent Automation", href: "/services/ai-automation" },
+  "web-development": { label: "Professional Website Development", href: "/services/web-development" },
+};
 
 export default function ProjectDetailPage({ params }: ProjectPageProps) {
   const project = getProjectBySlug(params.slug);
@@ -53,14 +67,28 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
   }
 
   const relatedProjects = PROJECTS.filter((p) => p.id !== project.id).slice(0, 2);
+  const matchingService = CATEGORY_TO_SERVICE[project.category];
+  const projectSchema = getProjectSchema({
+    title: project.title,
+    description: project.shortDescription,
+    url: `/portfolio/${project.slug}`,
+    image: project.featuredImage,
+    industry: project.industry,
+    keywords: [...project.techStack, project.categoryLabel, project.industry],
+  });
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+      />
       <Breadcrumbs
         items={[
           { label: "Portfolio", href: "/portfolio" },
           { label: project.title },
         ]}
+        currentPath={`/portfolio/${project.slug}`}
       />
 
       {/* Hero Header */}
@@ -263,15 +291,34 @@ export default function ProjectDetailPage({ params }: ProjectPageProps) {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200">
+                <div className="pt-4 border-t border-slate-200 space-y-2.5">
                   <Button
                     href={`/contact?service=${encodeURIComponent(project.title)}`}
                     variant="teal"
                     size="md"
                     className="w-full"
                   >
-                    Discuss Similar Solution
+                    <span>Discuss Similar Solution</span>
+                    <ArrowRight className="w-4 h-4" />
                   </Button>
+                  <Button
+                    href={COMPANY.phone.whatsappUrl}
+                    variant="outline"
+                    size="sm"
+                    isExternal
+                    className="w-full text-xs text-emerald-700 border-emerald-200 hover:bg-emerald-50"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>Ask on WhatsApp</span>
+                  </Button>
+                  {matchingService && (
+                    <Link
+                      href={matchingService.href}
+                      className="block text-center text-xs font-semibold text-brand-navy hover:text-brand-teal pt-1 transition-colors"
+                    >
+                      Explore {matchingService.label} →
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>

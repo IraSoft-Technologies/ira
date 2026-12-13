@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { constructMetadata } from "@/lib/seo/metadata";
+import { getAboutPageSchema } from "@/lib/seo/schema";
 import {
   Compass,
   Target,
@@ -19,10 +20,18 @@ import {
 } from "lucide-react";
 
 export const metadata = constructMetadata({
-  title: "About IraSoft Technologies | Technology Solutions Partner",
+  title: "About IraSoft Technologies | Software, ERP & AI Partner",
   description:
-    "Learn about IraSoft Technologies: our mission, vision, engineering capabilities, and commitment to delivering practical business software, ERP, and AI solutions.",
+    "Discover IraSoft Technologies—a practical software engineering partner delivering Odoo ERP, hotel PMS, AI automation & custom web platforms for business growth.",
   path: "/about",
+  ogImage: "/images/brand/about1.png",
+  ogAlt: "About IraSoft Technologies — Engineering Technology for Business Growth",
+  keywords: [
+    "About IraSoft Technologies",
+    "Software Engineering Company India",
+    "Odoo ERP Partner India",
+    "Hospitality Technology Partner",
+  ],
 });
 
 export default function AboutPage() {
@@ -53,9 +62,15 @@ export default function AboutPage() {
     },
   ];
 
+  const aboutSchema = getAboutPageSchema();
+
   return (
     <>
-      <Breadcrumbs items={[{ label: "About Us" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      />
+      <Breadcrumbs items={[{ label: "About Us" }]} currentPath="/about" />
 
       {/* Hero Section */}
       <section className="relative overflow-hidden py-16 sm:py-24 bg-transparent border-b border-slate-200/60">

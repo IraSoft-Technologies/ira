@@ -10,12 +10,13 @@ export const metadata = constructMetadata({
   description:
     "Learn how IraSoft Technologies collects, uses, and protects personal information submitted through our corporate website and enquiry forms.",
   path: "/privacy-policy",
+  includeDefaultKeywords: false,
 });
 
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
+      <Breadcrumbs items={[{ label: "Privacy Policy" }]} currentPath="/privacy-policy" />
 
       <section className="py-16 sm:py-20 bg-transparent">
         <Container size="narrow">
