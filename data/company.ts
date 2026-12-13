@@ -16,6 +16,11 @@ export interface CompanyInfo {
     raw: string;
     countryCode: string;
     whatsappUrl: string;
+    secondary: {
+      display: string;
+      raw: string;
+      countryCode: string;
+    };
   };
   social: {
     linkedin?: string;
@@ -43,10 +48,16 @@ export const COMPANY: CompanyInfo = {
     gmail: "irasofttechnologies@gmail.com",
   },
   phone: {
-    display: "+91 82470 30301",
-    raw: "+918247030301",
+    display: "+91 76709 43285",
+    raw: "+917670943285",
     countryCode: "+91",
-    whatsappUrl: "https://wa.me/918247030301?text=Hello%20IraSoft%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project.",
+    whatsappUrl:
+      "https://wa.me/917670943285?text=Hello%20IraSoft%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project.",
+    secondary: {
+      display: "+91 82470 30301",
+      raw: "+918247030301",
+      countryCode: "+91",
+    },
   },
   social: {
     linkedin: "https://www.linkedin.com/company/irasoft-tech/",

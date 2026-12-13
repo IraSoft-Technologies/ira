@@ -97,7 +97,8 @@ export default function PrivacyPolicyPage() {
               <div className="p-4 bg-brand-surface rounded-lg border border-slate-200 text-xs sm:text-sm">
                 <p><strong>{COMPANY.legalName}</strong></p>
                 <p>Email: <a href={`mailto:${COMPANY.emails.enquiry}`} className="text-brand-teal font-semibold">{COMPANY.emails.enquiry}</a></p>
-                <p>Phone: <a href={`tel:${COMPANY.phone.raw}`} className="text-brand-teal font-semibold">{COMPANY.phone.display}</a></p>
+                <p>Primary Phone (Calls &amp; WhatsApp): <a href={`tel:${COMPANY.phone.raw}`} className="text-brand-teal font-semibold">{COMPANY.phone.display}</a></p>
+                <p>Alternate Phone (Calls Only): <a href={`tel:${COMPANY.phone.secondary.raw}`} className="text-brand-teal font-semibold">{COMPANY.phone.secondary.display}</a></p>
                 <p>Website: <a href={COMPANY.websiteUrl} className="text-brand-teal font-semibold">{COMPANY.websiteUrl}</a></p>
               </div>
             </section>

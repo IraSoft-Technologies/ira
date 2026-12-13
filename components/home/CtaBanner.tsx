@@ -39,7 +39,7 @@ export function CtaBanner() {
           </div>
 
           <div className="pt-6">
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-400 leading-relaxed">
               Prefer quick messaging? Reach us directly on WhatsApp at{" "}
               <a
                 href={COMPANY.phone.whatsappUrl}
@@ -48,7 +48,22 @@ export function CtaBanner() {
                 className="text-teal-400 hover:underline font-semibold"
               >
                 {COMPANY.phone.display}
+              </a>{" "}
+              or call us at{" "}
+              <a
+                href={`tel:${COMPANY.phone.raw}`}
+                className="text-slate-300 hover:text-white hover:underline font-medium"
+              >
+                {COMPANY.phone.display}
+              </a>{" "}
+              /{" "}
+              <a
+                href={`tel:${COMPANY.phone.secondary.raw}`}
+                className="text-slate-300 hover:text-white hover:underline font-medium"
+              >
+                {COMPANY.phone.secondary.display}
               </a>
+              .
             </p>
           </div>
         </div>

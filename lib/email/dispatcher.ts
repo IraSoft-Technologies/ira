@@ -261,7 +261,9 @@ export async function dispatchEnquiryEmails(data: ContactFormData): Promise<Disp
             <p class="paragraph">
               If you have urgent questions, you can also reach our desk directly:
               <br />
-              &bull; Official Phone / WhatsApp: <a href="${COMPANY.phone.whatsappUrl}" style="color: #159B9A; font-weight: 600; text-decoration: none;">${COMPANY.phone.display}</a>
+              &bull; Primary Phone / WhatsApp: <a href="tel:${COMPANY.phone.raw}" style="color: #159B9A; font-weight: 600; text-decoration: none;">${COMPANY.phone.display}</a> (<a href="${COMPANY.phone.whatsappUrl}" style="color: #159B9A; font-weight: 600; text-decoration: underline;">WhatsApp</a>)
+              <br />
+              &bull; Alternate Phone (Calls Only): <a href="tel:${COMPANY.phone.secondary.raw}" style="color: #159B9A; font-weight: 600; text-decoration: none;">${COMPANY.phone.secondary.display}</a>
               <br />
               &bull; Official Email: <a href="mailto:${COMPANY.emails.enquiry}" style="color: #159B9A; font-weight: 600; text-decoration: none;">${COMPANY.emails.enquiry}</a>
             </p>
@@ -278,7 +280,7 @@ export async function dispatchEnquiryEmails(data: ContactFormData): Promise<Disp
           </div>
           <div class="footer">
             &copy; ${now.getFullYear()} ${COMPANY.legalName}. All Rights Reserved.<br />
-            ${COMPANY.domain} &bull; <a href="mailto:${COMPANY.emails.enquiry}">${COMPANY.emails.enquiry}</a> &bull; ${COMPANY.phone.display}
+            ${COMPANY.domain} &bull; <a href="mailto:${COMPANY.emails.enquiry}">${COMPANY.emails.enquiry}</a> &bull; ${COMPANY.phone.display} / ${COMPANY.phone.secondary.display}
           </div>
         </div>
       </body>
@@ -484,7 +486,7 @@ export async function dispatchJobApplicationEmails(
           </div>
           <div class="footer">
             &copy; ${now.getFullYear()} ${COMPANY.legalName}. All Rights Reserved.<br />
-            ${COMPANY.domain} &bull; <a href="mailto:${COMPANY.emails.enquiry}">${COMPANY.emails.enquiry}</a> &bull; ${COMPANY.phone.display}
+            ${COMPANY.domain} &bull; <a href="mailto:${COMPANY.emails.enquiry}">${COMPANY.emails.enquiry}</a> &bull; ${COMPANY.phone.display} / ${COMPANY.phone.secondary.display}
           </div>
         </div>
       </body>

@@ -70,22 +70,33 @@ export function Header() {
               {COMPANY.tagline}
             </span>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3 lg:gap-5">
             <a
               href={`mailto:${COMPANY.emails.enquiry}`}
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap"
             >
               <Mail className="w-3.5 h-3.5 text-brand-teal" />
               <span>{COMPANY.emails.enquiry}</span>
             </a>
             <span className="text-slate-600">|</span>
-            <a
-              href={`tel:${COMPANY.phone.raw}`}
-              className="flex items-center gap-1.5 hover:text-white transition-colors font-medium text-slate-200"
-            >
-              <Phone className="w-3.5 h-3.5 text-brand-teal" />
-              <span>{COMPANY.phone.display}</span>
-            </a>
+            <div className="flex items-center gap-1.5 whitespace-nowrap">
+              <Phone className="w-3.5 h-3.5 text-brand-teal flex-shrink-0" />
+              <a
+                href={`tel:${COMPANY.phone.raw}`}
+                className="hover:text-white transition-colors font-medium text-slate-200"
+                title="Primary Number (Calls & WhatsApp)"
+              >
+                {COMPANY.phone.display}
+              </a>
+              <span className="text-slate-600">/</span>
+              <a
+                href={`tel:${COMPANY.phone.secondary.raw}`}
+                className="hover:text-white transition-colors text-slate-300"
+                title="Alternate Number (Calls Only)"
+              >
+                {COMPANY.phone.secondary.display}
+              </a>
+            </div>
           </div>
         </Container>
       </div>

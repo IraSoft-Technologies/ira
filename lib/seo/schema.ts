@@ -68,6 +68,13 @@ export function getOrganizationSchema() {
         availableLanguage: ["English", "Hindi", "Telugu"],
         contactOption: "TollFree",
       },
+      {
+        "@type": "ContactPoint",
+        telephone: COMPANY.phone.secondary.raw,
+        contactType: "customer service",
+        email: COMPANY.emails.enquiry,
+        availableLanguage: ["English", "Hindi", "Telugu"],
+      },
     ],
   };
 }

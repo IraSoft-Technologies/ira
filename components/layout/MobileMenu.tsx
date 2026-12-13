@@ -128,10 +128,23 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </p>
             <a
               href={`tel:${COMPANY.phone.raw}`}
-              className="flex items-center gap-2.5 text-sm font-semibold text-brand-navy"
+              className="flex items-center gap-2.5 text-sm font-semibold text-brand-navy hover:text-brand-teal"
             >
-              <Phone className="w-4 h-4 text-brand-teal" />
+              <Phone className="w-4 h-4 text-brand-teal flex-shrink-0" />
               <span>{COMPANY.phone.display}</span>
+              <span className="text-[11px] font-medium text-slate-400">
+                (Calls &amp; WhatsApp)
+              </span>
+            </a>
+            <a
+              href={`tel:${COMPANY.phone.secondary.raw}`}
+              className="flex items-center gap-2.5 text-sm font-medium text-slate-700 hover:text-brand-navy"
+            >
+              <Phone className="w-4 h-4 text-brand-teal flex-shrink-0" />
+              <span>{COMPANY.phone.secondary.display}</span>
+              <span className="text-[11px] font-normal text-slate-400">
+                (Calls Only)
+              </span>
             </a>
             <a
               href={`mailto:${COMPANY.emails.enquiry}`}

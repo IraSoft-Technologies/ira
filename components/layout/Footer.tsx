@@ -45,7 +45,21 @@ export function Footer() {
                 className="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors"
               >
                 <Phone className="w-4 h-4 text-brand-teal flex-shrink-0" />
-                <span>{COMPANY.phone.display}</span>
+                <span>
+                  {COMPANY.phone.display}{" "}
+                  <span className="text-xs text-slate-400">(Calls &amp; WhatsApp)</span>
+                </span>
+              </a>
+
+              <a
+                href={`tel:${COMPANY.phone.secondary.raw}`}
+                className="flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors"
+              >
+                <Phone className="w-4 h-4 text-brand-teal flex-shrink-0" />
+                <span>
+                  {COMPANY.phone.secondary.display}{" "}
+                  <span className="text-xs text-slate-400">(Calls Only)</span>
+                </span>
               </a>
 
               <a

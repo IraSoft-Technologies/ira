@@ -61,13 +61,24 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
               <div className="space-y-4">
                 {/* Official Phone / WhatsApp */}
                 <div className="bg-white/95 rounded-2xl p-6 border border-slate-200/90 shadow-subtle">
-                  <div className="flex items-center gap-3 mb-2">
+                  <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-lg bg-teal-50 text-brand-teal flex items-center justify-center">
                       <Phone className="w-5 h-5" />
                     </div>
                     <div>
                       <span className="text-xs uppercase font-bold tracking-wider text-slate-400 block">
-                        Official Phone
+                        Official Phone Numbers
+                      </span>
+                      <span className="text-xs text-slate-500">
+                        Available for calls and technical discussion
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5 text-sm pt-1">
+                    <div>
+                      <span className="text-xs text-slate-400 block font-medium">
+                        Primary (Calls &amp; WhatsApp):
                       </span>
                       <a
                         href={`tel:${COMPANY.phone.raw}`}
@@ -76,10 +87,19 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                         {COMPANY.phone.display}
                       </a>
                     </div>
+
+                    <div>
+                      <span className="text-xs text-slate-400 block font-medium">
+                        Alternate (Calls Only):
+                      </span>
+                      <a
+                        href={`tel:${COMPANY.phone.secondary.raw}`}
+                        className="text-sm font-semibold text-brand-navy hover:text-brand-teal transition-colors"
+                      >
+                        {COMPANY.phone.secondary.display}
+                      </a>
+                    </div>
                   </div>
-                  <p className="text-xs text-slate-500 mt-2">
-                    Available for phone inquiries and technical discussion.
-                  </p>
 
                   <div className="mt-4 pt-3 border-t border-slate-200">
                     <a
@@ -89,7 +109,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
                       className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 hover:text-emerald-700"
                     >
                       <MessageSquare className="w-4 h-4" />
-                      <span>Chat Directly on WhatsApp →</span>
+                      <span>Chat Directly on WhatsApp ({COMPANY.phone.display}) →</span>
                     </a>
                   </div>
                 </div>
