@@ -25,6 +25,8 @@ export interface CompanyInfo {
   social: {
     linkedin?: string;
     instagram?: string;
+    youtube?: string;
+    facebook?: string;
   };
   brandColors: {
     navy: string;
@@ -62,6 +64,8 @@ export const COMPANY: CompanyInfo = {
   social: {
     linkedin: "https://www.linkedin.com/company/irasoft-tech/",
     instagram: "https://www.instagram.com/irasofttechnologies/",
+    youtube: "https://www.youtube.com/@IraSoftTechnologies",
+    facebook: "https://www.facebook.com/profile.php?id=61597001245485",
   },
   brandColors: {
     navy: "#142B4A",

@@ -19,6 +19,11 @@ A complete, responsive, conversion-focused corporate website for **IraSoft Techn
   * Alternate: `irasofttechnologies@gmail.com`
 * **Primary Contact & WhatsApp Number:** `+91 76709 43285`
 * **Alternate Contact Number (Calls Only):** `+91 82470 30301`
+* **Official Social Channels:**
+  * LinkedIn: [https://www.linkedin.com/company/irasoft-tech/](https://www.linkedin.com/company/irasoft-tech/)
+  * Instagram: [https://www.instagram.com/irasofttechnologies/](https://www.instagram.com/irasofttechnologies/)
+  * YouTube: [https://www.youtube.com/@IraSoftTechnologies](https://www.youtube.com/@IraSoftTechnologies)
+  * Facebook: [https://www.facebook.com/profile.php?id=61597001245485](https://www.facebook.com/profile.php?id=61597001245485)
 * **Brand Palette:**
   * Primary Navy: `#142B4A`
   * Dark Navy: `#0B192C`
@@ -162,7 +167,7 @@ npm start
 ## 7. Remaining Items for Company Approval
 
 1. **Transactional Email Domain Verification:** Verify `irasofttech.in` in your [Resend](https://resend.com/domains) dashboard by adding SPF, DKIM, and DMARC DNS records to allow sending from `enquiry@irasofttech.in`.
-2. **Social Media URLs:** Update the official LinkedIn and Instagram links in `data/company.ts` once official corporate handles are active.
+2. **Social Media URLs:** Official LinkedIn, Instagram, YouTube, and Facebook links are configured in `data/company.ts`.
 3. **Approved Client Testimonials:** As verified client reviews and case studies are approved, add them to `APPROVED_TESTIMONIALS` in `data/testimonials.ts`.
 4. **Analytics IDs:** Add your Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`) into `.env.local` when ready.
 

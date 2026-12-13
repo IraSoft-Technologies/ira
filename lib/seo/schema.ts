@@ -58,6 +58,8 @@ export function getOrganizationSchema() {
     sameAs: [
       COMPANY.social.linkedin,
       COMPANY.social.instagram,
+      COMPANY.social.youtube,
+      COMPANY.social.facebook,
     ].filter(Boolean),
     contactPoint: [
       {
